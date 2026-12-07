@@ -13,6 +13,8 @@
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-07
+
 ### 🔧 Changed
 
 - 穿山甲 SDK 升级，与 flutter_unionad 3.0.1 对齐：
@@ -70,7 +72,8 @@
 - 穿山甲 SDK：Android `mediation-sdk` 7.7.1.6，iOS `Ads-CN-Beta` 7.8.0.0。
 - 许可证 Apache-2.0（移植自 flutter_unionad，见 [NOTICE](NOTICE)）。
 
-[Unreleased]: https://github.com/playnesthq/react-native-playnest-unionad/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/playnesthq/react-native-playnest-unionad/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/playnesthq/react-native-playnest-unionad/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/playnesthq/react-native-playnest-unionad/compare/v1.1.1...v2.0.0
 [1.1.1]: https://github.com/playnesthq/react-native-playnest-unionad/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/playnesthq/react-native-playnest-unionad/compare/v1.0.1...v1.1.0
