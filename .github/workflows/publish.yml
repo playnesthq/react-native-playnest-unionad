@@ -22,7 +22,6 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         run: yarn install --immutable
@@ -44,8 +43,7 @@ jobs:
         run: yarn prepare
 
       # 已在上一步构建，故 --ignore-scripts 跳过 prepare 避免重复构建。
-      # --provenance 生成溯源证明(需 id-token: write + 公开仓库)；--access public 用于公开发布。
+      # 使用 npm Trusted Publishing (OIDC，需 id-token: write)，无需 NPM_TOKEN。
+      # --provenance 生成溯源证明；--access public 用于公开发布。
       - name: Publish to npm
         run: npm publish --ignore-scripts --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
