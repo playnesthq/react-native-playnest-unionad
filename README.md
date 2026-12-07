@@ -48,7 +48,7 @@ yarn add react-native-playnest-unionad
 
 ### 1. Pod 依赖
 
-穿山甲 SDK 通过 CocoaPods 引入（`Ads-CN-Beta/BUAdSDK` + `Ads-CN-Beta/CSJMediation-Only` 7.8.0.5，随本库 podspec 自动带入），来自 CocoaPods 官方 CDN，通常无需额外 source。安装：
+穿山甲 SDK 通过 CocoaPods 引入（`Ads-CN-Beta/BUAdSDK` + `Ads-CN-Beta/CSJMediation-Only` 7.9.0.5，随本库 podspec 自动带入），来自 CocoaPods 官方 CDN，通常无需额外 source。安装：
 
 ```sh
 cd ios && pod install
@@ -113,7 +113,7 @@ source 'https://cdn.cocoapods.org/'
 
 自 2024 年起，App Store 要求 App 及三方 SDK 提供**隐私清单** `PrivacyInfo.xcprivacy`，声明收集的数据类型、是否用于追踪、追踪域名，以及使用的 "Required Reason API"。
 
-- **SDK 侧**：`Ads-CN-Beta`（7.8.x）框架内已随附自己的 `PrivacyInfo.xcprivacy`，覆盖 SDK 自身的 API 使用——你**无需**替 SDK 补充（可在 Pods 里对应 `.xcframework` 内确认）。
+- **SDK 侧**：`Ads-CN-Beta`（7.9.x）框架内已随附自己的 `PrivacyInfo.xcprivacy`，覆盖 SDK 自身的 API 使用——你**无需**替 SDK 补充（可在 Pods 里对应 `.xcframework` 内确认）。
 - **宿主 App 侧**：仍需为你自己的 App 提供一份 `PrivacyInfo.xcprivacy`。因为本库用 IDFA + ATT 投放广告，至少要声明 `NSPrivacyTracking=true`、追踪域名、以及收集的数据类型（如设备 ID）。
 
 新建 `ios/<App>/PrivacyInfo.xcprivacy` 并加入 target，骨架示例：
@@ -202,7 +202,7 @@ source 'https://cdn.cocoapods.org/'
 
 ### 1. 添加穿山甲 maven 源（**必配**）
 
-本库依赖的穿山甲 SDK（`com.pangle_beta.cn:mediation-sdk`）来自字节跳动的 maven 仓库。请在**宿主工程根目录** `android/build.gradle` 的 `allprojects.repositories` 添加：
+本库依赖的穿山甲 SDK（`com.pangle.cn:mediation-sdk`）来自字节跳动的 maven 仓库。请在**宿主工程根目录** `android/build.gradle` 的 `allprojects.repositories` 添加：
 
 ```gradle
 allprojects {
@@ -337,7 +337,7 @@ async function initAd() {
 ```tsx
 import { getSDKVersion, getThemeStatus } from 'react-native-playnest-unionad';
 
-const version = await getSDKVersion();       // 例如 "7.8.1.4"
+const version = await getSDKVersion();       // 例如 "7.9.1.3"
 const theme = await getThemeStatus();        // 0 日间 / 1 夜间
 ```
 

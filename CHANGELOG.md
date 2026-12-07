@@ -13,6 +13,12 @@
 
 ## [Unreleased]
 
+### 🔧 Changed
+
+- 穿山甲 SDK 升级，与 flutter_unionad 3.0.1 对齐：
+  - Android 融合 SDK 7.8.1.4 → **7.9.1.3**（Maven 坐标由 `com.pangle_beta.cn:mediation-sdk` 切换至 `com.pangle.cn:mediation-sdk`）
+  - iOS `Ads-CN-Beta`（BUAdSDK + CSJMediation-Only）7.8.0.5 → **7.9.0.5**
+
 ## [2.0.0] - 2026-11-06
 
 ### ⚠️ Breaking Changes
