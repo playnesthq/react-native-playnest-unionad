@@ -6,14 +6,14 @@
 
 | | 版本 / 提交 |
 |---|---|
-| flutter_unionad 移植基线 | **v3.0.0**（commit `2a2373e`：android SDK 7.8.1.4 / ios SDK 7.8.0.5） |
-| 本库对应 SDK（iOS） | `Ads-CN-Beta/BUAdSDK` + `Ads-CN-Beta/CSJMediation-Only` **7.8.0.5** |
-| 本库对应 SDK（Android） | `com.pangle_beta.cn:mediation-sdk` **7.8.1.4**（穿山甲**融合SDK**的 maven 版本，即本地 `open_ad_sdk` aar，与 flutter_unionad 同款；使用**穿山甲广告位**） |
+| flutter_unionad 移植基线 | **v3.0.1**（commit `3f4d7a9`：android SDK 7.9.1.3 / ios SDK 7.9.0.5） |
+| 本库对应 SDK（iOS） | `Ads-CN-Beta/BUAdSDK` + `Ads-CN-Beta/CSJMediation-Only` **7.9.0.5** |
+| 本库对应 SDK（Android） | `com.pangle.cn:mediation-sdk` **7.9.1.3**（穿山甲**融合SDK**的 maven 版本，即本地 `open_ad_sdk` aar，与 flutter_unionad 同款；使用**穿山甲广告位**） |
 
 > **关于 flutter_unionad 3.0.0（federated 重构）**：3.0.0 把插件拆成 `unionad_android`/`unionad_ios`/`unionad_ohos`/`unionad_interface` 分包，并把 API 从 `androidAppId`+`iosAppId`→`appId`、`androidCodeId`+`iosCodeId`→`codeId`（federated 在 Dart 层已定平台）。**本库不采纳这两项**：RN 一份 JS 同时跑双端，必须保留 `androidXxx`/`iosXxx` 双 id；federated 分包是 Flutter 打包概念，与 RN 无关。3.0.0 对本库唯一有意义的改动是 **SDK 升版**，无新功能/新参数/新回调。
 
 > **SDK 说明**（实测 aar 包名 `com.bytedance.gromore`，内含 `com.bytedance.msdk`+`com.bytedance.sdk.openadsdk`）：
-> - `com.pangle_beta.cn:mediation-sdk`（=`open_ad_sdk`）是穿山甲**融合SDK**，把穿山甲广告与聚合能力打包在一起。**直接用穿山甲广告位即可**（flutter_unionad 多年如此），GroMore 多 ADN 聚合是可选超集。
+> - `com.pangle.cn:mediation-sdk`（=`open_ad_sdk`，7.8.1.4 及之前也可从 `com.pangle_beta.cn:mediation-sdk` 获取）是穿山甲**融合SDK**，把穿山甲广告与聚合能力打包在一起。**直接用穿山甲广告位即可**（flutter_unionad 多年如此），GroMore 多 ADN 聚合是可选超集。
 > - 本库与 flutter_unionad 一样：`register` 走 `.useMediation(true).setMediationConfig(...)`，各广告用 `setMediationAdSlot(...)` + `mediationManager` 读 ecpm。这套 API 对**穿山甲广告位**同样有效（并非只服务聚合代码位）。
 > - **踩坑记录**：开发中曾误用 `com.pangle.cn:ads-sdk-pro` → 穿山甲测试广告位报 40006「广告位ID不合法」。换回 `open_ad_sdk`/`mediation-sdk` 后正常。**结论只有一条：用 `open_ad_sdk`/`mediation-sdk`，别用 `ads-sdk-pro`**（后者是另一个不兼容的包）。
 
@@ -104,7 +104,7 @@ Flutter 与 RN 的差别只在**桥接层**；穿山甲 SDK 的调用逻辑（lo
 2. **iOS 模块须继承生成基类**：`@interface RNUnionad : NativeRNUnionadSpecBase <NativeRNUnionadSpec>`，否则 `emitOnAdEvent:` 找不到。
 3. **改了 spec（`NativeRNUnionad.ts` 方法/事件）后必须重跑 `pod install`** 重新生成 codegen，否则 iOS 编译报 "no visible selector"。
 4. **Android 视图广告的布局修复（重要）**：Fabric 下 React 布局一次性下发，SDK 在渲染成功回调里 `addView()` 动态加入的广告子视图不在 shadow tree 中，不会被 measure/layout → 停在 0×0 不可见。解决：所有视图广告容器继承 `RNUnionadFrameLayout`（重写 `requestLayout()` 主动 `post` 一次 measure+layout）。**新增任何视图广告都要继承它。**
-5. **Android SDK 依赖**：用穿山甲**融合SDK** `com.pangle_beta.cn:mediation-sdk`（=`open_ad_sdk`，flutter 同款，穿山甲广告位可用），**不要**用 `com.pangle.cn:ads-sdk-pro`（不兼容，穿山甲广告位会报 40006）。
+5. **Android SDK 依赖**：用穿山甲**融合SDK** `com.pangle.cn:mediation-sdk`（=`open_ad_sdk`，flutter 同款，穿山甲广告位可用），**不要**用 `com.pangle.cn:ads-sdk-pro`（不兼容，穿山甲广告位会报 40006）。
 6. **Android 不声明 `TTFileProvider`**：SDK 的该 provider 继承旧 support-v4，在纯 AndroidX RN 工程会启动崩溃。核心广告展示不需要它。
 7. **iOS ATT 崩溃**：宿主 Info.plist 必须有 `NSUserTrackingUsageDescription`（库无法替宿主补）。
 8. **开屏视图默认尺寸对齐**：不传 width/height → 全屏（iOS `showSplashViewInRootViewController`；Android 挂 `android.R.id.content`），传了 → 按区域（iOS 顶部区域 / Android 内嵌容器）。
@@ -120,7 +120,7 @@ Flutter 与 RN 的差别只在**桥接层**；穿山甲 SDK 的调用逻辑（lo
    - 新增广告类型 → JS 加 API/组件 spec、iOS 加 `.mm`、Android 加 Manager，并在 `RNUnionadPackage.kt`（Android）、`package.json > codegenConfig.ios.componentProvider`（iOS 视图）注册；视图类务必继承 `RNUnionadFrameLayout`（Android）。
 2. **SDK 升版**：
    - iOS：改 `*.podspec` 的 `Ads-CN-Beta/*` 版本 → `pod install`。留意 SDK 选择器变更（历史上 `loadData` vs `loadAdData` 用 `respondsToSelector` 兜底）。
-   - Android：改 `android/build.gradle` 的 `com.pangle_beta.cn:mediation-sdk:<版本>`（[可用版本列表](https://artifact.bytedance.com/repository/pangle/com/pangle_beta/cn/mediation-sdk/maven-metadata.xml)）。**只改一行版本号即可**，无需再动本地 aar。
+   - Android：改 `android/build.gradle` 的 `com.pangle.cn:mediation-sdk:<版本>`（[可用版本列表](https://artifact.bytedance.com/repository/pangle/com/pangle/cn/mediation-sdk/maven-metadata.xml)）。**只改一行版本号即可**，无需再动本地 aar。
 3. **改了 TurboModule spec** → `pod install` 重新 codegen（见坑 #3）。
 4. **验证**（无真机也可）：
    - iOS：NestHotDemo 上 arm64 模拟器直接跑（免签名），逐个广告看真广告 + 事件。

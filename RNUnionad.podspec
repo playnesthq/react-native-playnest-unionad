@@ -19,9 +19,9 @@ Pod::Spec.new do |s|
   # ATT tracking authorization + IDFA (AdSupport)
   s.frameworks = "AppTrackingTransparency", "AdSupport"
 
-  # Pangle (CSJ) SDK 7.8.0.5
-  s.dependency "Ads-CN-Beta/BUAdSDK", "7.8.0.5"
-  s.dependency "Ads-CN-Beta/CSJMediation-Only", "7.8.0.5"
+  # Pangle (CSJ) SDK 7.9.0.5
+  s.dependency "Ads-CN-Beta/BUAdSDK", "7.9.0.5"
+  s.dependency "Ads-CN-Beta/CSJMediation-Only", "7.9.0.5"
 
   s.pod_target_xcconfig = {
     "DEFINES_MODULE" => "YES"
